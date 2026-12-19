@@ -1,50 +1,38 @@
----
-title: Fan Boost
-author: Noah Poehlmann
-date: 2026-12-19
-lang: en
----
+# FanBoost Linux
 
-## How it works:
+A lightweight CLI script to toggle the Cooler Boost (fan boost) mode on supported MSI laptops under Linux using root privileges.
 
-The program sets one byte in /sys/kernel/debug/ec/ec0/io that activates the fan boost
+## How It Works
+The script toggles Bit 7 in register `0x98` of the Embedded Controller via `/sys/kernel/debug/ec/ec0/io`.
 
-## All Bytes and what they do
+## Documented EC Registers (MSI Venture A16)
+* **`0x98` (Bit 7):** Cooler Boost toggle
+* **`0x68`:** CPU temperature
+* **`0xC9`:** Raw fan RPM
+* **`0xD4`:** Fan mode (default `0x0d`)
+* **`0x6A`–`0x70`:** Temperature thresholds
+* **`0x72`–`0x78`:** Fan speed curve points
 
-| Register | What it do |
-| :---: | :---: |
-| 0x98 | Bit 7 is the Fan Boost |
-| 0x68 | CPU-Temperatur |
-| 0xC9 | Raw Fan RPM |
-| 0xD4 | Lüftermodus (bei dir 0x0d) |
-| 0x6A..0x70 | Temperature-points |
-| 0x72..0x78 | Fan speed points |
+## Requirements
+* Linux with the `ec_sys` kernel module enabled (`write_support=1`)
+* Root privileges (`sudo`)
+* Secure Boot disabled (required by most kernels to allow EC write access)
 
-## Use
+## Installation
+Clone the repository and install the script system-wide:
 
-Download [fanboost.sh](fanboost.sh) to /usr/local/bin/fanboost
-
-
-(optional) install it with:
-```bash 
-sudo install -m755 fanboost /path/to/fanboost.sh
+```bash
+git clone https://github.com
+cd FanBoost_Linux
+sudo install -m755 fanboost.sh /usr/local/bin/fanboost
 ```
 
-run it with: 
+## Usage
 ```bash
-sudo fanboost on
-``` 
-or 
-```bash
-sudo /path/to/fanboost.sh on
+sudo fanboost on      # Enable Cooler Boost
+sudo fanboost off     # Disable Cooler Boost
+sudo fanboost status  # Show current Cooler Boost state
 ```
 
-## Commands
-
-- ***on***      turns on the fanboost
-- ***off***     turns off the fanboost
-- ***status***  prints
-
-# Tested Models
-
-- MSI Venture A16
+## Tested Models
+* **MSI Venture A16**
