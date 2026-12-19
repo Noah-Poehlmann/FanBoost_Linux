@@ -22,7 +22,7 @@ The script toggles Bit 7 in register `0x98` of the Embedded Controller via `/sys
 Clone the repository and install the script system-wide:
 
 ```bash
-git clone https://github.com:Noah-Poehlmann/FanBoost_Linux
+git clone https://github.com/Noah-Poehlmann/FanBoost_Linux
 cd FanBoost_Linux
 sudo install -m755 fanboost.sh /usr/local/bin/fanboost
 ```
